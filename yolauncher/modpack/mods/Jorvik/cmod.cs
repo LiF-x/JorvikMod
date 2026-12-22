@@ -17,8 +17,15 @@ if (!isObject(LiFxJorvikConversion))
 package LiFxJorvikConversion
 {
   function LiFxJorvikConversion::setup() {
+    LiFx::registerCallback($LiFx::hooks::onDatablockLoad, RegisterCarryImages, LiFxJorvikConversion);
     LiFx::registerCallback($LiFx::hooks::onMaterialsLoad, RegisterMaterials, LiFxJorvikConversion);
 
+  }
+  // Movable object types' carried-object images, declared without ids so they stay out of
+  // the client's shared 40-id range (976-1015). Generated: see carryImages.cs.
+  function LiFxJorvikConversion::RegisterCarryImages()
+  {
+    LiFx::loadRecursivelyInFolder("yolauncher/modpack/mods/Jorvik", "carryImages.cs");
   }
   function LiFxJorvikConversion::RegisterMaterials() {
     LiFx::loadRecursivelyInFolder("yolauncher/modpack/mods/Jorvik", "Jorvikmaterials.cs");
